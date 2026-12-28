@@ -12,5 +12,5 @@ variable "domain_name" {
     default = "venkatcloudstack.shop"
 }
 variable "mysql_root_password" {
-    type = String
+    type = string
 }
