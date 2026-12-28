@@ -7,10 +7,6 @@ data "aws_ssm_parameter" "database_subnet_ids"{
 data "aws_ssm_parameter" "redis_sg_id"{
     name = "/${var.project}/${var.environment}/redis_sg_id"
 }
-data "aws_ssm_parameter" "database_subnet_ids"{
-    name = "/${var.project}/${var.environment}/database_subnet_ids"
-}
-d
 
 data "aws_ami" "joindevops" {
   most_recent      = true
