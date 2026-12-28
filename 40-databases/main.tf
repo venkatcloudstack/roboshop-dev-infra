@@ -35,3 +35,4 @@ resource "terraform_data" "mongodb" {
       "sudo sh /tmp/bootstrap.sh mongodb ${var.environment}" 
      ]
   }
+}
