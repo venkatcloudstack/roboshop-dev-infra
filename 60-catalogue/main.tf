@@ -114,3 +114,73 @@ resource "aws_lb_target_group" "catalogue" {
     local.common_tags
   )
 }
+
+
+resource "aws_autoscaling_group" "catalogue" {
+  name                = "${local.common_name}-catalogue"
+  min_size            = 1
+  desired_capacity    = 2
+  max_size            = 5
+  force_delete        = false  
+  vpc_zone_identifier = [local.private_subnet_id]
+  target_group_arns   = [aws_lb_target_group.catalogue.arn]
+
+  health_check_type         = "ELB"
+  health_check_grace_period = 120
+
+  launch_template {
+    id      = aws_launch_template.catalogue.id
+    version = aws_launch_template.catalogue.latest_version
+  }
+
+  instance_refresh {
+    strategy = "Rolling"
+    preferences {
+      min_healthy_percentage = 50
+    }
+  }
+
+  dynamic "tag" {
+    for_each = merge(
+      
+      { Name = "${local.common_name}-catalogue" },
+      local.common_tags,
+    )
+    content {
+      key                 = tag.key
+      value               = tag.value
+      propagate_at_launch = true
+    }
+  }
+}
+resource "aws_autoscaling_policy" "catalogue" {
+  name                   = "${local.common_name}-catalogue"
+  autoscaling_group_name = aws_autoscaling_group.catalogue.name
+  policy_type            = "TargetTrackingScaling"
+
+  estimated_instance_warmup = 120
+
+  target_tracking_configuration {
+    predefined_metric_specification {
+      predefined_metric_type = "ASGAverageCPUUtilization"
+    }
+
+    target_value = 70.0
+  }
+}
+
+resource "aws_lb_listener_rule" "catalogue" {
+  listener_arn = local.backend_alb_listener_arn
+  priority     = 10
+
+  action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.catalogue.arn
+  }
+
+  condition {
+    host_header {
+      values = ["catalogue.backend-alb-${var.environment}.${var.domain_name}"]
+    }
+  }
+}
