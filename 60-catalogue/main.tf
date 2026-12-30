@@ -97,8 +97,7 @@ resource "aws_lb_target_group" "catalogue" {
   deregistration_delay = 60
 
   health_check {
-    path                = "/he
-    alth"
+    path                = "/health"
     port                = "8080"
     protocol            = "HTTP"
     matcher             = "200-299"
