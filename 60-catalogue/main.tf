@@ -45,14 +45,14 @@ resource "aws_ec2_instance_state" "catalogue" {
 }
 
 resource "aws_ami_from_instance" "catalogue" {
-  name               = ${local.common_name}-catalogue-${app_version}-${aws_instance.catalogue.id}
+  name               = "${local.common_name}-catalogue-${app_version}-${aws_instance.catalogue.id}"
   source_instance_id = aws_instance.catalogue.id
 
   depends_on = [aws_ec2_instance_state.catalogue]
 
   tags = merge (
     {
-        Name =${local.common_name}-catalogue-${app_version}-${aws_instance.catalogue.id}
+        Name = "${local.common_name}-catalogue-${app_version}-${aws_instance.catalogue.id}"
     },
     local.common_tags
   )
