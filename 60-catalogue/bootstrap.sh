@@ -1,7 +1,7 @@
 #!/bin/bash
  component=$1
  environment=$2
- app_version = $3
+ app_version=$3
  dnf install ansible -y
  mkdir -p /var/log/roboshop/
  chown -R ec2-user:ec2-user /var/log/roboshop/
