@@ -54,7 +54,7 @@ resource "aws_security_group_rule" "mysql_shipping" {
   to_port           = 3306
   protocol          = "tcp"
   source_security_group_id    = local.shipping_sg_id
-  security_group_id = local.redis_sg_id
+  security_group_id = local.mysql_sg_id
 }
 resource "aws_security_group_rule" "mysql_bastion" {
   type              = "ingress"
@@ -70,7 +70,7 @@ resource "aws_security_group_rule" "rabbitmq_payment" {
   to_port           = 5672
   protocol          = "tcp"
   source_security_group_id    = local.payment_sg_id
-  security_group_id = local.redis_sg_id
+  security_group_id = local.rabbitmq_sg_id
 }
 resource "aws_security_group_rule" "rabbitmq_bastion" {
   type              = "ingress"
