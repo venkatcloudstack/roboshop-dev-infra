@@ -88,3 +88,29 @@ resource "aws_launch_template" "catalogue" {
   )
   }
 }
+
+resource "aws_lb_target_group" "catalogue" {
+  name                 = "${local.common_name}-catalogue"
+  port                 = 8080
+  protocol             = "HTTP"
+  vpc_id               = local.vpc_id
+  deregistration_delay = 60
+
+  health_check {
+    path                = "/health"
+    port                = "8080"
+    protocol            = "HTTP"
+    matcher             = "200-299"
+    interval            = 10
+    timeout             = 5
+    healthy_threshold   = 2
+    unhealthy_threshold = 2
+  }
+
+  tags = merge(
+    {
+        Name = "${local.common_name}-catalogue"
+    },
+    local.common_tags
+  )
+}
